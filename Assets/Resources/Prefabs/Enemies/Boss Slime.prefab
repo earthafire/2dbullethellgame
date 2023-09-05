@@ -195,7 +195,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da3ced4bb1c419e499eb418d3fa9f445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 0}
+  player: {fileID: 0}
+  bag: {fileID: 9070761112509151373, guid: 84733c193cf39da43a966c2068621c22, type: 3}
   rb2d: {fileID: 4802327071629682808}
   attributes: {fileID: 11400000, guid: fdd73bb8af45f3247a0e70df98f76dcd, type: 2}
   knockbackDuration: 1
