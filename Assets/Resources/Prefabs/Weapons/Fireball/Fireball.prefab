@@ -117,10 +117,11 @@ GameObject:
   - component: {fileID: 7564526836269142197}
   - component: {fileID: 751600108865197343}
   - component: {fileID: 4093240506651430413}
-  - component: {fileID: 2434289733165287961}
+  - component: {fileID: 5025616987007433129}
   - component: {fileID: -1669938328115542199}
   - component: {fileID: -8406061283731173106}
   - component: {fileID: 8118699846094578610}
+  - component: {fileID: 3781673361938157975}
   m_Layer: 6
   m_Name: Fireball
   m_TagString: weapon
@@ -183,12 +184,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48969e9e6c469194dbbd1314d54ebb91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sound: {fileID: 0}
+  sound: {fileID: 3781673361938157975}
   duration: 3
   speed: 1
-  direction: 0
---- !u!61 &2434289733165287961
-BoxCollider2D:
+  piercingEnabled: 0
+--- !u!58 &5025616987007433129
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -199,7 +200,7 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -219,19 +220,9 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.08558471, y: -0.0021132044}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.05, y: 0}
   serializedVersion: 2
-  m_Size: {x: 0.09139632, y: 0.123546936}
-  m_EdgeRadius: 0
+  m_Radius: 0.1
 --- !u!198 &-1669938328115542199
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -5124,3 +5115,24 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &3781673361938157975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7827361726292339411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 856258b2cf3d7d142beb4e682da37ac0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sfxToPlay:
+    sfxType: 2
+    sfxToPlay: {fileID: 11400000, guid: d5c78106739040f45bd5aa8bc23b2d5e, type: 2}
+    showSettings: 0
+    editSettings: 0
+    _sfxBase: {fileID: 11400000, guid: d5c78106739040f45bd5aa8bc23b2d5e, type: 2}
+    waitToPlay: 1
+    useDefault: 1
+    audiosource: {fileID: 0}
