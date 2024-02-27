@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Wave
   m_EditorClassIdentifier: 
   clip: {fileID: 8300000, guid: af5ae290110e7754186525708dc0e427, type: 3}
-  volume: 0.3
+  volume: 0.2
   volumeVariation: 0.05
   pitch: 1
-  pitchVariation: 0.05
+  pitchVariation: 0.2
   loop: 0
