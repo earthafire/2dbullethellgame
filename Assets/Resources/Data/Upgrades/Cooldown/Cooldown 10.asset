@@ -61,7 +61,7 @@ MonoBehaviour:
       Data: 
   icon: {fileID: -1447097193, guid: f9fd729f116a6de4888f782dcbd3976c, type: 3}
   title: Spellslinger Mastery
-  description: 'Increase Ability Haste by 50. '
+  description: 'Increase Ability Haste by 40. '
   unitsToUpgrade:
   - {fileID: 11400000, guid: c0946fcb8a3b03446adca4d4679346bb, type: 2}
   isPercent: 0
