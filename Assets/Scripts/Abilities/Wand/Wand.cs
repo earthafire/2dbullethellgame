@@ -39,7 +39,7 @@ public class Wand : ActivatableAbility
     {
         player_animator.SetTrigger("Attack");
 
-        Instantiate(projectiles[projectileIndex], firePoint.position, AimTowardsCursor());
+        ObjectPoolManager.SpawnObject(projectiles[projectileIndex], firePoint.position, AimTowardsCursor());
 
         if (projectileIndex < projectilesMax -1)
         {

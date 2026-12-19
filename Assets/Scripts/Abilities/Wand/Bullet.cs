@@ -10,6 +10,12 @@ public class Bullet : AbilityObject
 
     public virtual void Start()
     {
+    }
+
+    public override void OnEnable()
+    {
+        base.OnEnable();
+        // Plays on every spawn, including reuse from the pool (Start only runs once).
         if (sound)
         {
             sound.sfxToPlay.PlaySFX();
@@ -35,7 +41,7 @@ public class Bullet : AbilityObject
 
         if (pierce <= 0)
         {
-            Destroy(gameObject);
+            Despawn();
         }
     }
 }

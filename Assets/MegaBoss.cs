@@ -28,7 +28,9 @@ public class MegaBoss : FlyingEnemy
     {
         if (InRange())
         {
-            Instantiate(projectile, firePoint.position, AimTowardsPlayer(), firePoint.transform);
+            GameObject shot = ObjectPoolManager.SpawnObject(projectile, firePoint.position, AimTowardsPlayer());
+            // Rides along with the fire point until EnemyProjectile starts moving.
+            shot.transform.SetParent(firePoint, true);
         }
     }
 

@@ -17,7 +17,7 @@ public class Fireball : Bullet
 
     public override void OnHit(Enemy enemy)
     {
-        Instantiate(explosion, transform.position, Quaternion.Euler(0f, 0f, 0f)).GetComponent<Explosion>();
+        ObjectPoolManager.SpawnObject(explosion, transform.position, Quaternion.identity);
 
         base.OnHit(enemy);
     }

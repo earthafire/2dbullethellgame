@@ -27,6 +27,13 @@ public class AbilityObject : MonoBehaviour
 
     private const int EnemyLayerMask = (1 << 7) | (1 << 9);
 
+    // Base stats captured the first time this object is enabled. Initialize()
+    // scales duration/speed/size by the player's stats, so a pooled object has to
+    // go back to these before it is scaled again, or it would grow on every reuse.
+    private bool _hasBaseStats;
+    private float _baseDuration, _baseSpeed, _baseDamage, _basePierce, _baseKnockback;
+    private Vector3 _baseScale;
+
     private void Awake()
     {
         player = GlobalReferences.player;
@@ -44,6 +51,10 @@ public class AbilityObject : MonoBehaviour
 
         if (_collider == null)
             _collider = GetComponent<Collider2D>();
+
+        _currentEnemies.Clear();
+        _nextTickTime.Clear();
+        RestoreBaseStats();
 
         AbilityTickManager.CreateInstanceIfNeeded();
         AbilityTickManager.Instance.RegisterAbility(this);
@@ -73,12 +84,16 @@ public class AbilityObject : MonoBehaviour
                 {
                     _currentEnemies.Add(enemy);
                     OnHit(enemy);
+                    if (!isActiveAndEnabled)
+                        return; // despawned by this hit (e.g. out of pierce)
                 }
 
                 if (IsTickReady(enemy))
                 {
                     _nextTickTime[enemy] = Time.time + tickRate;
                     OnStay(enemy);
+                    if (!isActiveAndEnabled)
+                        return;
                 }
             }
         }
@@ -143,7 +158,41 @@ public class AbilityObject : MonoBehaviour
     public IEnumerator CountDuration(float _duration)
     {
         yield return new WaitForSeconds(_duration);
-        Destroy(gameObject);
+        Despawn();
+    }
+
+    /// <summary>
+    /// Removes this object from play: back to the pool if it was spawned through
+    /// ObjectPoolManager, otherwise destroyed.
+    /// </summary>
+    public void Despawn()
+    {
+        if (!ObjectPoolManager.TryReturnObjectToPool(gameObject))
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void RestoreBaseStats()
+    {
+        if (!_hasBaseStats)
+        {
+            _baseDuration = duration;
+            _baseSpeed = speed;
+            _baseDamage = damage;
+            _basePierce = pierce;
+            _baseKnockback = knockback;
+            _baseScale = transform.localScale;
+            _hasBaseStats = true;
+            return;
+        }
+
+        duration = _baseDuration;
+        speed = _baseSpeed;
+        damage = _baseDamage;
+        pierce = _basePierce;
+        knockback = _baseKnockback;
+        transform.localScale = _baseScale;
     }
 
     private void OnDrawGizmosSelected()

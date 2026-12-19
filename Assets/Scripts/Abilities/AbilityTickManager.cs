@@ -30,10 +30,20 @@ public class AbilityTickManager : MonoBehaviour
 
     private void Update()
     {
-        int count = _abilities.Count;
-        for (int i = 0; i < count; i++)
+        // Walk backwards: a Tick can despawn its own ability (which unregisters it
+        // from this list mid-loop) or spawn a new one (appended at the end).
+        for (int i = _abilities.Count - 1; i >= 0; i--)
         {
-            _abilities[i].Tick();
+            if (i >= _abilities.Count)
+                continue;
+
+            AbilityObject ability = _abilities[i];
+            if (ability == null)
+            {
+                _abilities.RemoveAt(i);
+                continue;
+            }
+            ability.Tick();
         }
     }
 

@@ -114,7 +114,10 @@ public class gameSupervisorController : MonoBehaviour
 
         if (spawnedEnemy.TryGetComponent(out Enemy enemy))
         {
-            enemy.OnEnemyDeath.AddListener((GameObject caller) => RemoveSelfFromSpawnedEnemiesInScene(caller));
+            // Pooled enemies are spawned many times; remove first so the same
+            // listener is never stacked on one enemy.
+            enemy.OnEnemyDeath.RemoveListener(RemoveSelfFromSpawnedEnemiesInScene);
+            enemy.OnEnemyDeath.AddListener(RemoveSelfFromSpawnedEnemiesInScene);
         }
     }
     int GetEnemyCountModifier()
@@ -146,10 +149,12 @@ public class gameSupervisorController : MonoBehaviour
         {
             spawnedEnemiesInScene.Remove(caller);
         }
-        //remove the listener also, so it doesn't tie up memory after it is dead
+        //remove the listener also, so it doesn't tie up memory after it is dead.
+        //(Must be the same method group that was added - a new lambda here would
+        //never match and the listeners would pile up on every pooled respawn.)
         if (caller.TryGetComponent(out Enemy enemy))
         {
-            enemy.OnEnemyDeath.RemoveListener((GameObject caller) => RemoveSelfFromSpawnedEnemiesInScene(caller));
+            enemy.OnEnemyDeath.RemoveListener(RemoveSelfFromSpawnedEnemiesInScene);
         }
     }
 

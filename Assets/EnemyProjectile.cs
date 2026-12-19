@@ -8,10 +8,20 @@ public class EnemyProjectile : MonoBehaviour
     private int damage = 5;
     private float speed = 1.5f;
     private SpriteRenderer _renderer;
-    public void Start()
+    private Color _startColor;
+
+    private void Awake()
     {
-        StartCoroutine(StartMovingDelay(1f));
         _renderer = transform.GetChild(0).GetComponent<SpriteRenderer>();
+        _startColor = _renderer.color;
+    }
+
+    // Runs on first spawn and on every reuse from ObjectPoolManager.
+    private void OnEnable()
+    {
+        _isMoving = false;
+        _renderer.color = _startColor;
+        StartCoroutine(StartMovingDelay(1f));
     }
     private void FixedUpdate()
     {
@@ -31,7 +41,7 @@ public class EnemyProjectile : MonoBehaviour
     public IEnumerator CountDuration(float _duration)
     {
         yield return new WaitForSeconds(_duration);
-        Destroy(gameObject);
+        Despawn();
     }
     public IEnumerator StartMovingDelay(float _delay)
     {
@@ -47,7 +57,14 @@ public class EnemyProjectile : MonoBehaviour
             PlayerAttributes player = collision.gameObject.GetComponent<PlayerAttributes>();
             player.takeDamage(damage);
         }
-        print(damage);
+    }
+
+    private void Despawn()
+    {
+        if (!ObjectPoolManager.TryReturnObjectToPool(gameObject))
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void IncreaseOpacity(float rate)
