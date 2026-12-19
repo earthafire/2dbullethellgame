@@ -138,3 +138,9 @@ Assets/Plugins/Sirenix/Demos/Custom Drawers.unitypackage.meta
 Assets/Plugins/Sirenix/Demos/Editor Windows.unitypackage.meta
 Assets/Plugins/Sirenix/Demos/Sample - RPG Editor.unitypackage.meta
 ProjectSettings/EntitiesClientSettings.asset
+
+# Paid Asset Store packages: install locally, never commit
+/Assets/Plugins/Sirenix/
+/Assets/Plugins/Sirenix.meta
+/Packages/com.projectdawn.navigation/
+/Packages/com.projectdawn.navigation.crowds/
